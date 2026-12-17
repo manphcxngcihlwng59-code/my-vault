@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyVault — คลัง Prompt และ AI Skills ส่วนตัว</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans Thai', sans-serif;
+      background-color: #fafafa;
+      color: #111827;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .view-section { display: none; }
+    .view-section.active { display: block; animation: fadeIn 0.2s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .faq-body { display: none; }
+    .faq-item.open .faq-body { display: block; }
+    .faq-item.open .faq-chevron { transform: rotate(180deg); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-neutral-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-6">
+        <button type="button" data-nav="home" class="brand-btn text-xl font-extrabold tracking-tight text-neutral-950 flex items-center gap-1.5">
+          <span id="nav-brand-name">MyVault</span><span class="w-1.5 h-1.5 rounded-full bg-neutral-950 inline-block mt-2"></span>
+        </button>
+        <nav class="hidden md:flex items-center gap-1">
+          <button type="button" data-nav="prompts" class="nav-link px-3.5 py-2 rounded-full text-sm font-medium transition text-neutral-600 hover:text-neutral-950 hover:bg-neutral-100" data-i18n="navPrompts">คลัง Prompt</button>
+          <button type="button" data-nav="skills" class="nav-link px-3.5 py-2 rounded-full text-sm font-medium transition text-neutral-600 hover:text-neutral-950 hover:bg-neutral-100" data-i18n="navSkills">AI Skills</button>
+          <button type="button" data-nav="tools" class="nav-link px-3.5 py-2 rounded-full text-sm font-medium transition text-neutral-600 hover:text-neutral-950 hover:bg-neutral-100" data-i18n="navTools">เครื่องมือ</button>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button type="button" id="lang-toggle" class="px-3 py-1.5 rounded-full border border-neutral-200 text-xs font-semibold text-neutral-700 hover:bg-neutral-100 transition">
+          TH / EN
+        </button>
+        <button type="button" id="open-settings-btn" class="p-2 rounded-full border border-neutral-200 text-neutral-700 hover:bg-neutral-100 transition" aria-label="ตั้งค่า">
+          <i data-lucide="settings" class="w-4 h-4"></i>
+        </button>
+        <button type="button" id="mobile-menu-btn" class="md:hidden p-2 rounded-full border border-neutral-200 text-neutral-700 hover:bg-neutral-100 transition" aria-label="เมนู">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-neutral-200 bg-white px-4 py-3 space-y-1">
+      <button type="button" data-nav="home" class="mobile-nav-link w-full text-left px-3 py-2 rounded-xl text-sm font-medium text-neutral-700 hover:bg-neutral-100" data-i18n="navHome">หน้าแรก</button>
+      <button type="button" data-nav="prompts" class="mobile-nav-link w-full text-left px-3 py-2 rounded-xl text-sm font-medium text-neutral-700 hover:bg-neutral-100" data-i18n="navPrompts">คลัง Prompt</button>
+      <button type="button" data-nav="skills" class="mobile-nav-link w-full text-left px-3 py-2 rounded-xl text-sm font-medium text-neutral-700 hover:bg-neutral-100" data-i18n="navSkills">AI Skills</button>
+      <button type="button" data-nav="tools" class="mobile-nav-link w-full text-left px-3 py-2 rounded-xl text-sm font-medium text-neutral-700 hover:bg-neutral-100" data-i18n="navTools">เครื่องมือ</button>
+    </div>
+  </header>
+
+  <main class="flex-1 w-full">
+
+    <!-- HOME VIEW -->
+    <section id="view-home" class="view-section active">
+      <!-- Hero -->
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 pt-16 sm:pt-24 pb-12 text-center">
+        <p class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-600 mb-6 shadow-xs">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+          <span data-i18n="heroEyebrow">พื้นที่เก็บคำสั่ง AI ส่วนตัว</span>
+        </p>
+        <h1 id="hero-title" class="text-4xl sm:text-6xl font-extrabold tracking-tight text-neutral-950 leading-[1.15]">
+          รวม Prompt และ<br class="hidden sm:inline"> AI Skills พร้อมใช้
+        </h1>
+        <p id="hero-subtitle" class="mt-5 text-base sm:text-lg text-neutral-500 max-w-xl mx-auto leading-relaxed">
+          เทมเพลตเปล่าสำหรับเก็บคำสั่งสร้างภาพ วิดีโอ และชุดทำงานที่ใช้บ่อยของคุณเอง กดคัดลอกใช้งานได้ทันที
+        </p>
+        <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <button type="button" data-nav="prompts" class="w-full sm:w-auto px-6 py-3 rounded-full bg-neutral-950 hover:bg-neutral-800 text-white text-sm font-semibold transition flex items-center justify-center gap-2">
+            <span data-i18n="ctaPrompts">เปิดคลัง Prompt</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+          <button type="button" data-nav="skills" class="w-full sm:w-auto px-6 py-3 rounded-full bg-white hover:bg-neutral-100 text-neutral-900 border border-neutral-300 text-sm font-semibold transition flex items-center justify-center gap-2">
+            <i data-lucide="layers" class="w-4 h-4"></i>
+            <span data-i18n="ctaSkills">จัดการ AI Skills</span>
+          </button>
+        </div>
+        <p class="mt-4 text-xs text-neutral-400" data-i18n="heroNote">เริ่มต้นแบบเปล่า ไม่มีข้อมูลตัวอย่าง — ข้อมูลถูกบันทึกไว้ในเครื่องนี้</p>
+      </div>
+
+      <!-- AI Platforms Strip -->
+      <div class="border-y border-neutral-200 bg-white py-6">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+          <p class="text-center text-xs font-medium text-neutral-400 uppercase tracking-wider mb-4" data-i18n="platformsLabel">รองรับการเก็บคำสั่งสำหรับเครื่องมือ AI</p>
+          <div class="flex items-center justify-center flex-wrap gap-x-6 gap-y-2.5 text-sm font-semibold text-neutral-400">
+            <span>ChatGPT</span>
+            <span>Gemini</span>
+            <span>Claude</span>
+            <span>Cursor</span>
+            <span>Codex</span>
+            <span>Qwen</span>
+            <span>DeepSeek</span>
+            <span>ElevenLabs</span>
+            <span>Grok</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Blank Library Overview Cards -->
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-neutral-400" data-i18n="overviewEyebrow">โครงสร้างคลังส่วนตัว</p>
+            <h2 class="text-2xl font-bold text-neutral-950 mt-1" data-i18n="overviewTitle">เริ่มต้นเติมข้อมูลของคุณเอง</h2>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-white rounded-3xl border border-neutral-200 p-6 flex flex-col justify-between gap-6">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="w-10 h-10 rounded-2xl bg-neutral-100 flex items-center justify-center text-neutral-900">
+                  <i data-lucide="file-text" class="w-5 h-5"></i>
+                </div>
+                <span id="stat-prompts" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-neutral-100 text-neutral-600">0 รายการ</span>
+              </div>
+              <h3 class="text-lg font-bold text-neutral-950" data-i18n="cardPromptsTitle">คลัง Prompt</h3>
+              <p class="text-sm text-neutral-500 mt-1 leading-relaxed" data-i18n="cardPromptsDesc">เก็บคำสั่งที่ใช้บ่อย แยกตามเครื่องมือ AI และหมวดหมู่ พร้อมปุ่มคัดลอกคลิกเดียว</p>
+            </div>
+            <button type="button" id="home-add-prompt-btn" class="w-full py-2.5 rounded-full bg-neutral-950 hover:bg-neutral-800 text-white text-sm font-medium transition flex items-center justify-center gap-1.5">
+              <i data-lucide="plus" class="w-4 h-4"></i> <span data-i18n="addPromptBtn">เพิ่ม Prompt</span>
+            </button>
+          </div>
+
+          <div class="bg-white rounded-3xl border border-neutral-200 p-6 flex flex-col justify-between gap-6">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="w-10 h-10 rounded-2xl bg-neutral-100 flex items-center justify-center text-neutral-900">
+                  <i data-lucide="cpu" class="w-5 h-5"></i>
+                </div>
+                <span id="stat-skills" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-neutral-100 text-neutral-600">0 รายการ</span>
+              </div>
+              <h3 class="text-lg font-bold text-neutral-950" data-i18n="cardSkillsTitle">AI Skills</h3>
+              <p class="text-sm text-neutral-500 mt-1 leading-relaxed" data-i18n="cardSkillsDesc">เก็บชุดคำสั่งแบบกำหนดบทบาท ขั้นตอน และรูปแบบผลลัพธ์ เพื่อนำกลับมาใช้ซ้ำ</p>
+            </div>
+            <button type="button" id="home-add-skill-btn" class="w-full py-2.5 rounded-full bg-white hover:bg-neutral-100 text-neutral-900 border border-neutral-300 text-sm font-medium transition flex items-center justify-center gap-1.5">
+              <i data-lucide="plus" class="w-4 h-4"></i> <span data-i18n="addSkillBtn">เพิ่ม AI Skill</span>
+            </button>
+          </div>
+
+          <div class="bg-white rounded-3xl border border-neutral-200 p-6 flex flex-col justify-between gap-6">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="w-10 h-10 rounded-2xl bg-neutral-100 flex items-center justify-center text-neutral-900">
+                  <i data-lucide="bookmark" class="w-5 h-5"></i>
+                </div>
+                <span id="stat-tools" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-neutral-100 text-neutral-600">0 รายการ</span>
+              </div>
+              <h3 class="text-lg font-bold text-neutral-950" data-i18n="cardToolsTitle">เครื่องมือแนะนำ</h3>
+              <p class="text-sm text-neutral-500 mt-1 leading-relaxed" data-i18n="cardToolsDesc">บันทึกบุ๊กมาร์กลิงก์เครื่องมือ AI รายละเอียดแพ็กเกจ หรือโน้ตสำคัญที่คุณใช้ประจำ</p>
+            </div>
+            <button type="button" id="home-add-tool-btn" class="w-full py-2.5 rounded-full bg-white hover:bg-neutral-100 text-neutral-900 border border-neutral-300 text-sm font-medium transition flex items-center justify-center gap-1.5">
+              <i data-lucide="plus" class="w-4 h-4"></i> <span data-i18n="addToolBtn">เพิ่มเครื่องมือ</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ Section -->
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 pb-16 pt-4">
+        <div class="text-center mb-8">
+          <p class="text-xs font-semibold uppercase tracking-wider text-neutral-400" data-i18n="faqEyebrow">รู้ไว้ก่อนเริ่มสร้าง</p>
+          <h2 class="text-2xl font-bold text-neutral-950 mt-1" data-i18n="faqTitle">คำถามเริ่มต้น</h2>
+        </div>
+
+        <div class="space-y-3" id="faq-container">
+          <div class="faq-item bg-white rounded-2xl border border-neutral-200 overflow-hidden">
+            <button type="button" class="faq-toggle w-full px-5 py-4 flex items-center justify-between gap-4 text-left">
+              <span class="text-sm font-semibold text-neutral-900"><span class="text-neutral-400 mr-2 font-mono">01</span><span data-i18n="faq1Q">คลังนี้ต่างจากหน้าเว็บจริงอย่างไร?</span></span>
+              <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-neutral-400 transition-transform shrink-0"></i>
+            </button>
+            <div class="faq-body px-5 pb-4 text-sm text-neutral-500 leading-relaxed" data-i18n="faq1A">
+              โครงสร้างหน้าเว็บถูกจัดวางแบบเดียวกับเว็บคลัง Prompt และ AI Skills แต่ล้างเนื้อหาออกให้ว่างเปล่าทั้งหมด เพื่อให้คุณเพิ่มข้อมูลของตัวเองได้แบบสะอาดและเป็นส่วนตัว
+            </div>
+          </div>
+
+          <div class="faq-item bg-white rounded-2xl border border-neutral-200 overflow-hidden">
+            <button type="button" class="faq-toggle w-full px-5 py-4 flex items-center justify-between gap-4 text-left">
+              <span class="text-sm font-semibold text-neutral-900"><span class="text-neutral-400 mr-2 font-mono">02</span><span data-i18n="faq2Q">Prompt กับ AI Skills เก็บแยกกันอย่างไร?</span></span>
+              <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-neutral-400 transition-transform shrink-0"></i>
+            </button>
+            <div class="faq-body px-5 pb-4 text-sm text-neutral-500 leading-relaxed" data-i18n="faq2A">
+              ใช้แท็บคลัง Prompt สำหรับคำสั่งสั้นหรือเทมเพลตที่ขอผลลัพธ์ครั้งเดียว และใช้แท็บ AI Skills สำหรับชุดคำสั่งยาวที่กำหนดขั้นตอนการทำงานและนำไปใช้ซ้ำได้
+            </div>
+          </div>
+
+          <div class="faq-item bg-white rounded-2xl border border-neutral-200 overflow-hidden">
+            <button type="button" class="faq-toggle w-full px-5 py-4 flex items-center justify-between gap-4 text-left">
+              <span class="text-sm font-semibold text-neutral-900"><span class="text-neutral-400 mr-2 font-mono">03</span><span data-i18n="faq3Q">ข้อมูลที่เพิ่มไว้จะหายไหม?</span></span>
+              <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-neutral-400 transition-transform shrink-0"></i>
+            </button>
+            <div class="faq-body px-5 pb-4 text-sm text-neutral-500 leading-relaxed" data-i18n="faq3A">
+              ข้อมูลทั้งหมดบันทึกอยู่ในเบราว์เซอร์เครื่องนี้ (localStorage) สามารถกดปุ่มตั้งค่ามุมขวาบนเพื่อส่งออกไฟล์ JSON สำรองเก็บไว้หรือย้ายไปเปิดเครื่องอื่นได้ครับ
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROMPTS VIEW -->
+    <section id="view-prompts" class="view-section max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-950" data-i18n="navPrompts">คลัง Prompt</h2>
+          <p class="text-sm text-neutral-500 mt-0.5" data-i18n="promptsSubtitle">รวบรวมคำสั่งพร้อมคัดลอกใช้งาน</p>
+        </div>
+        <button type="button" id="open-prompt-modal-btn" class="px-4 py-2.5 rounded-full bg-neutral-950 hover:bg-neutral-800 text-white text-sm font-medium transition flex items-center justify-center gap-1.5 shrink-0">
+          <i data-lucide="plus" class="w-4 h-4"></i> <span data-i18n="addPromptBtn">เพิ่ม Prompt</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3">
+        <div class="relative flex-1">
+          <i data-lucide="search" class="w-4 h-4 text-neutral-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+          <input id="prompt-search" type="text" placeholder="ค้นหาชื่อ Prompt หรือเนื้อหา..."
+            class="w-full pl-10 pr-4 py-2.5 rounded-full bg-white border border-neutral-200 text-sm focus:outline-none focus:ring-2 focus:ring-neutral-900/10">
+        </div>
+        <select id="prompt-tool-filter" aria-label="กรองตามเครื่องมือ"
+          class="px-4 py-2.5 rounded-full bg-white border border-neutral-200 text-sm text-neutral-700 focus:outline-none focus:ring-2 focus:ring-neutral-900/10">
+          <option value="all">ทุกเครื่องมือ</option>
+          <option value="ChatGPT">ChatGPT</option>
+          <option value="Gemini">Gemini</option>
+          <option value="Claude">Claude</option>
+          <option value="Cursor">Cursor</option>
+          <option value="อื่นๆ">อื่นๆ</option>
+        </select>
+      </div>
+
+      <div id="prompt-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- SKILLS VIEW -->
+    <section id="view-skills" class="view-section max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-950" data-i18n="navSkills">AI Skills</h2>
+          <p class="text-sm text-neutral-500 mt-0.5" data-i18n="skillsSubtitle">ชุดคำสั่งและเวิร์กโฟลว์ที่ใช้ซ้ำได้</p>
+        </div>
+        <button type="button" id="open-skill-modal-btn" class="px-4 py-2.5 rounded-full bg-neutral-950 hover:bg-neutral-800 text-white text-sm font-medium transition flex items-center justify-center gap-1.5 shrink-0">
+          <i data-lucide="plus" class="w-4 h-4"></i> <span data-i18n="addSkillBtn">เพิ่ม AI Skill</span>
+        </button>
+      </div>
+
+      <div class="relative">
+        <i data-lucide="search" class="w-4 h-4 text-neutral-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+        <input id="skill-search" type="text" placeholder="ค้นหา AI Skill..."
+          class="w-full sm:max-w-md pl-10 pr-4 py-2.5 rounded-full bg-white border border-neutral-200 text-sm focus:outline-none focus:ring-2 focus:ring-neutral-900/10">
+      </div>
+
+      <div id="skill-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- TOOLS VIEW -->
+    <section id="view-tools" class="view-section max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-bold text-neutral-950" data-i18n="navTools">เครื่องมือ</h2>
+          <p class="text-sm text-neutral-500 mt-0.5" data-i18n="toolsSubtitle">ลิงก์และโน้ตเครื่องมือ AI ส่วนตัวของคุณ</p>
+        </div>
+        <button type="button" id="open-tool-modal-btn" class="px-4 py-2.5 rounded-full bg-neutral-950 hover:bg-neutral-800 text-white text-sm font-medium transition flex items-center justify-center gap-1.5 shrink-0">
+          <i data-lucide="plus" class="w-4 h-4"></i> <span data-i18n="addToolBtn">เพิ่มเครื่องมือ</span>
+        </button>
+      </div>
+
+      <div id="tool-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-neutral-200 bg-white py-8 mt-auto">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-neutral-400">
+      <p><span id="footer-brand-name" class="font-bold text-neutral-700">MyVault</span> · เทมเพลตเว็บแอปส่วนตัว</p>
+      <div class="flex items-center gap-4">
+        <button type="button" data-nav="prompts" class="hover:text-neutral-700 transition" data-i18n="navPrompts">คลัง Prompt</button>
+        <button type="button" data-nav="skills" class="hover:text-neutral-700 transition" data-i18n="navSkills">AI Skills</button>
+        <button type="button" data-nav="tools" class="hover:text-neutral-700 transition" data-i18n="navTools">เครื่องมือ</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Prompt Modal -->
+  <div id="prompt-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-3xl w-full max-w-lg p-6 shadow-xl space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 id="prompt-modal-title" class="text-lg font-bold text-neutral-950">เพิ่ม Prompt</h3>
+        <button type="button" data-close="prompt-modal" class="p-1.5 rounded-full hover:bg-neutral-100 text-neutral-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="prompt-form" class="space-y-3">
+        <input id="prompt-id" type="hidden">
+        <div>
+          <label class="block text-xs font-medium text-neutral-600 mb-1">ชื่อ Prompt</label>
+          <input id="prompt-title" type="text" required placeholder="เช่น สรุปบทความเป็น Bullet Points"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-neutral-50 border border-neutral-200 text-sm focus:outline-none focus:ring-2 focus:ring-neutral-900/10">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-neutral-600 mb-1">เครื่องมือ AI</label>
+            <select id="prompt-tool" class="w-full px-3.5 py-2.5 rounded-xl bg-neutral-50 border border-neutral-200 text-sm">
+              <option value="ChatGPT">ChatGPT</option>
+              <option value="Gemini">Gemini</option>
+              <option value="Claude">Claude</option>
+              <option value="Cursor">Cursor</option>
+              <option value="อื่นๆ">อื่นๆ</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-neutral-600 mb-1">หมวดหมู่</label>
+            <input id="prompt-category" type="text" placeholder="เช่น เขียนงาน, ภาพ"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-neutral-50 border border-neutral-200 text-sm focus:outline-none focus:ring-2 focus:ring-neutral-900/10">
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-neutral-600 mb-1">ข้อความ Prompt</label>
+          <textarea id="prompt-content" rows="5" required placeholder="วางคำสั่ง Prompt ที่นี่..."
+            class="w-full px-3.5 py-2.5 rounded-xl bg-neutral-50 border border-neutral-200 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-neutral-900/10 resize-y"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-neutral-600 mb-1">วิธีใช้ / หมายเหตุ (ไม่บังคับ)</label>
+          <input id="prompt-note" type="text" placeholder="เช่น แนบไฟล์ PDF ก่อนกดรัน"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-neutral-50 border border-neutral-200 text-sm focus:outline-none focus:ring-2 focus:ring-neutral-900/10">
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close="prompt-modal" class="px-4 py-2 rounded-full text-sm font-medium text-neutral-600 hover:bg-neutral-100">ยกเลิก</button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-neutral-950 hover:bg-neutral-800 text-white text-sm font-medium">บันทึก</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Skill Modal -->
+  <div id="skill-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-3xl w-full max-w-lg p-6 shadow-xl space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 id="skill-modal-title" class="text-lg font-bold text-neutral-950">เพิ่ม AI Skill</h3>
+        <button type="button" data-close="skill-modal" class="p-1.5 rounded-full hover:bg-neutral-100 text-neutral-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="skill-form" class="space-y-3">
+        <input id="skill-id" type="hidden">
+        <div>
+          <label class="block text-xs font-medium text-neutral-600 mb-1">ชื่อ Skill</label>
+          <input id="skill-title" type="text" required placeholder="เช่น Reviewer โค้ดส่วนตัว"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-neutral-50 border border-neutral-200 text-sm focus:outline-none focus:ring-2 focus:ring-neutral-900/10">
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-neutral-600 mb-1">เครื่องมือที่รองรับ</label>
+          <input id="skill-tool" type="text" placeholder="เช่น Claude / Gemini / Cursor"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-neutral-50 border border-neutral-200 text-sm focus:outline-none focus:ring-2 focus:ring-neutral-900/10">
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-neutral-600 mb-1">คำอธิบายสั้น</label>
+          <input id="skill-desc" type="text" placeholder="Skill นี้ช่วยทำงานอะไร?"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-neutral-50 border border-neutral-200 text-sm focus:outline-none focus:ring-2 focus:ring-neutral-900/10">
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-neutral-600 mb-1">คำสั่ง / ขั้นตอนของ Skill</label>
+          <textarea id="skill-content" rows="5" required placeholder="ใส่ system prompt หรือขั้นตอนทั้งหมด..."
+            class="w-full px-3.5 py-2.5 rounded-xl bg-neutral-50 border border-neutral-200 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-neutral-900/10 resize-y"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close="skill-modal" class="px-4 py-2 rounded-full text-sm font-medium text-neutral-600 hover:bg-neutral-100">ยกเลิก</button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-neutral-950 hover:bg-neutral-800 text-white text-sm font-medium">บันทึก</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Tool Modal -->
+  <div id="tool-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-3xl w-full max-w-lg p-6 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="tool-modal-title" class="text-lg font-bold text-neutral-950">เพิ่มเครื่องมือ</h3>
+        <button type="button" data-close="tool-modal" class="p-1.5 rounded-full hover:bg-neutral-100 text-neutral-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="tool-form" class="space-y-3">
+        <input id="tool-id" type="hidden">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-neutral-600 mb-1">ชื่อเครื่องมือ</label>
+            <input id="tool-name" type="text" required placeholder="เช่น ChatGPT"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-neutral-50 border border-neutral-200 text-sm focus:outline-none focus:ring-2 focus:ring-neutral-900/10">
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-neutral-600 mb-1">ป้ายกำกับ (Badge)</label>
+            <input id="tool-badge" type="text" placeholder="เช่น ฟรี / Pro"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-neutral-50 border border-neutral-200 text-sm focus:outline-none focus:ring-2 focus:ring-neutral-900/10">
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-neutral-600 mb-1">ลิงก์ URL (ไม่บังคับ)</label>
+          <input id="tool-url" type="url" placeholder="https://..."
+            class="w-full px-3.5 py-2.5 rounded-xl bg-neutral-50 border border-neutral-200 text-sm focus:outline-none focus:ring-2 focus:ring-neutral-900/10">
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-neutral-600 mb-1">คำอธิบาย</label>
+          <textarea id="tool-desc" rows="3" placeholder="ใช้ทำอะไร หรือโน้ตสั้นๆ..."
+            class="w-full px-3.5 py-2.5 rounded-xl bg-neutral-50 border border-neutral-200 text-sm focus:outline-none focus:ring-2 focus:ring-neutral-900/10 resize-none"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close="tool-modal" class="px-4 py-2 rounded-full text-sm font-medium text-neutral-600 hover:bg-neutral-100">ยกเลิก</button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-neutral-950 hover:bg-neutral-800 text-white text-sm font-medium">บันทึก</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-3xl w-full max-w-md p-6 shadow-xl space-y-5">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold text-neutral-950">ตั้งค่าเว็บส่วนตัว</h3>
+        <button type="button" data-close="settings-modal" class="p-1.5 rounded-full hover:bg-neutral-100 text-neutral-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="brand-form" class="space-y-3">
+        <div>
+          <label class="block text-xs font-medium text-neutral-600 mb-1">ชื่อแบรนด์ / เว็บ</label>
+          <input id="setting-brand" type="text" required
+            class="w-full px-3.5 py-2 rounded-xl bg-neutral-50 border border-neutral-200 text-sm">
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-neutral-600 mb-1">หัวข้อหน้าแรก</label>
+          <input id="setting-hero-title" type="text" required
+            class="w-full px-3.5 py-2 rounded-xl bg-neutral-50 border border-neutral-200 text-sm">
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-neutral-600 mb-1">คำโปรยหน้าแรก</label>
+          <textarea id="setting-hero-sub" rows="2"
+            class="w-full px-3.5 py-2 rounded-xl bg-neutral-50 border border-neutral-200 text-sm resize-none"></textarea>
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-full bg-neutral-950 hover:bg-neutral-800 text-white text-sm font-medium">บันทึกการตั้งค่า</button>
+      </form>
+      <div class="border-t border-neutral-200 pt-4 space-y-2">
+        <p class="text-xs font-semibold text-neutral-500">จัดการข้อมูลสำรอง</p>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" id="export-btn" class="px-3.5 py-2 rounded-full border border-neutral-300 text-xs font-semibold text-neutral-800 hover:bg-neutral-100 flex items-center gap-1.5">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i> ส่งออก JSON
+          </button>
+          <label class="px-3.5 py-2 rounded-full border border-neutral-300 text-xs font-semibold text-neutral-800 hover:bg-neutral-100 flex items-center gap-1.5 cursor-pointer">
+            <i data-lucide="upload" class="w-3.5 h-3.5"></i> นำเข้า JSON
+            <input id="import-input" type="file" accept="application/json" class="hidden">
+          </label>
+          <button type="button" id="reset-btn" class="px-3.5 py-2 rounded-full border border-rose-200 bg-rose-50 text-xs font-semibold text-rose-600 hover:bg-rose-100 flex items-center gap-1.5">
+            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> ล้างข้อมูลทั้งหมด
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Reset Modal -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-3xl w-full max-w-sm p-6 shadow-xl space-y-4">
+      <h3 class="text-base font-bold text-neutral-950">ยืนยันการล้างข้อมูลทั้งหมด?</h3>
+      <p class="text-sm text-neutral-500">Prompt, AI Skills และเครื่องมือทั้งหมดที่บันทึกไว้จะถูกลบกลับไปเป็นหน้าเปล่า</p>
+      <div class="flex justify-end gap-2">
+        <button type="button" data-close="confirm-modal" class="px-4 py-2 rounded-full text-sm font-medium text-neutral-600 hover:bg-neutral-100">ยกเลิก</button>
+        <button type="button" id="confirm-reset-btn" class="px-4 py-2 rounded-full bg-rose-600 hover:bg-rose-700 text-white text-sm font-medium">ล้างทั้งหมด</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-200 bg-neutral-950 text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg"></div>
+
+  <script>
+    const STORAGE_KEY = 'myvault_blank_template_v1';
+
+    const DEFAULT_STATE = {
+      lang: 'th',
+      brand: 'MyVault',
+      heroTitle: 'รวม Prompt และ AI Skills พร้อมใช้',
+      heroSubtitle: 'เทมเพลตเปล่าสำหรับเก็บคำสั่งสร้างภาพ วิดีโอ และชุดทำงานที่ใช้บ่อยของคุณเอง กดคัดลอกใช้งานได้ทันที',
+      prompts: [],
+      skills: [],
+      tools: []
+    };
+
+    const I18N = {
+      th: {
+        navHome: 'หน้าแรก', navPrompts: 'คลัง Prompt', navSkills: 'AI Skills', navTools: 'เครื่องมือ',
+        heroEyebrow: 'พื้นที่เก็บคำสั่ง AI ส่วนตัว',
+        ctaPrompts: 'เปิดคลัง Prompt', ctaSkills: 'จัดการ AI Skills',
+        heroNote: 'เริ่มต้นแบบเปล่า ไม่มีข้อมูลตัวอย่าง — ข้อมูลถูกบันทึกไว้ในเครื่องนี้',
+        platformsLabel: 'รองรับการเก็บคำสั่งสำหรับเครื่องมือ AI',
+        overviewEyebrow: 'โครงสร้างคลังส่วนตัว', overviewTitle: 'เริ่มต้นเติมข้อมูลของคุณเอง',
+        cardPromptsTitle: 'คลัง Prompt', cardPromptsDesc: 'เก็บคำสั่งที่ใช้บ่อย แยกตามเครื่องมือ AI และหมวดหมู่ พร้อมปุ่มคัดลอกคลิกเดียว',
+        cardSkillsTitle: 'AI Skills', cardSkillsDesc: 'เก็บชุดคำสั่งแบบกำหนดบทบาท ขั้นตอน และรูปแบบผลลัพธ์ เพื่อนำกลับมาใช้ซ้ำ',
+        cardToolsTitle: 'เครื่องมือแนะนำ', cardToolsDesc: 'บันทึกบุ๊กมาร์กลิงก์เครื่องมือ AI รายละเอียดแพ็กเกจ หรือโน้ตสำคัญที่คุณใช้ประจำ',
+        addPromptBtn: 'เพิ่ม Prompt', addSkillBtn: 'เพิ่ม AI Skill', addToolBtn: 'เพิ่มเครื่องมือ',
+        promptsSubtitle: 'รวบรวมคำสั่งพร้อมคัดลอกใช้งาน', skillsSubtitle: 'ชุดคำสั่งและเวิร์กโฟลว์ที่ใช้ซ้ำได้', toolsSubtitle: 'ลิงก์และโน้ตเครื่องมือ AI ส่วนตัวของคุณ',
+        faqEyebrow: 'รู้ไว้ก่อนเริ่มสร้าง', faqTitle: 'คำถามเริ่มต้น',
+        faq1Q: 'คลังนี้ต่างจากหน้าเว็บจริงอย่างไร?',
+        faq1A: 'โครงสร้างหน้าเว็บถูกจัดวางแบบเดียวกับเว็บคลัง Prompt และ AI Skills แต่ล้างเนื้อหาออกให้ว่างเปล่าทั้งหมด เพื่อให้คุณเพิ่มข้อมูลของตัวเองได้แบบสะอาดและเป็นส่วนตัว',
+        faq2Q: 'Prompt กับ AI Skills เก็บแยกกันอย่างไร?',
+        faq2A: 'ใช้แท็บคลัง Prompt สำหรับคำสั่งสั้นหรือเทมเพลตที่ขอผลลัพธ์ครั้งเดียว และใช้แท็บ AI Skills สำหรับชุดคำสั่งยาวที่กำหนดขั้นตอนการทำงานและนำไปใช้ซ้ำได้',
+        faq3Q: 'ข้อมูลที่เพิ่มไว้จะหายไหม?',
+        faq3A: 'ข้อมูลทั้งหมดบันทึกอยู่ในเบราว์เซอร์เครื่องนี้ (localStorage) สามารถกดปุ่มตั้งค่ามุมขวาบนเพื่อส่งออกไฟล์ JSON สำรองเก็บไว้หรือย้ายไปเปิดเครื่องอื่นได้ครับ'
+      },
+      en: {
+        navHome: 'Home', navPrompts: 'Prompts', navSkills: 'AI Skills', navTools: 'Tools',
+        heroEyebrow: 'Personal AI Command Library',
+        ctaPrompts: 'Open Prompts', ctaSkills: 'Manage AI Skills',
+        heroNote: 'Clean blank starter — all data is saved locally in your browser',
+        platformsLabel: 'Organize prompts for your favorite AI tools',
+        overviewEyebrow: 'Personal Workspace', overviewTitle: 'Start adding your own collection',
+        cardPromptsTitle: 'Prompt Library', cardPromptsDesc: 'Store reusable prompts organized by AI tool and category with one-click copy.',
+        cardSkillsTitle: 'AI Skills', cardSkillsDesc: 'Save structured role instructions and repeatable workflows for any AI assistant.',
+        cardToolsTitle: 'Tools & Links', cardToolsDesc: 'Bookmark AI tools, plans, invite links, or notes you use every day.',
+        addPromptBtn: 'Add Prompt', addSkillBtn: 'Add AI Skill', addToolBtn: 'Add Tool',
+        promptsSubtitle: 'Ready-to-copy commands for daily work', skillsSubtitle: 'Reusable workflows and system instructions', toolsSubtitle: 'Your personal bookmarked AI stack',
+        faqEyebrow: 'Quick Guide', faqTitle: 'Getting Started',
+        faq1Q: 'How is this blank template structured?',
+        faq1A: 'It keeps the layout of a Prompt & AI Skills hub with zero pre-filled content, ready for you to build your own private library.',
+        faq2Q: 'When should I use Prompts vs AI Skills?',
+        faq2A: 'Use Prompts for single-task commands and AI Skills for multi-step reusable instruction sets.',
+        faq3Q: 'Where is my data stored?',
+        faq3A: 'Everything stays in your browser localStorage. Open Settings to export or import a JSON backup anytime.'
+      }
+    };
+
+    let state = loadState();
+    let currentView = 'home';
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.prompts) && Array.isArray(parsed.skills) && Array.isArray(parsed.tools)) {
+            return { ...DEFAULT_STATE, ...parsed };
+          }
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, s => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[s]));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('opacity-0');
+      el.classList.add('opacity-100');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => {
+        el.classList.remove('opacity-100');
+        el.classList.add('opacity-0');
+      }, 2200);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(state.lang === 'th' ? 'คัดลอกแล้ว' : 'Copied');
+        }).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(state.lang === 'th' ? 'คัดลอกแล้ว' : 'Copied');
+      } catch (e) {
+        showToast(state.lang === 'th' ? 'คัดลอกไม่สำเร็จ' : 'Copy failed');
+      }
+      ta.remove();
+    }
+
+    function openModal(id) {
+      const m = document.getElementById(id);
+      if (!m) return;
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      if (!m) return;
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function navigate(view) {
+      currentView = view;
+      document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
+      const target = document.getElementById('view-' + view);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        const active = btn.dataset.nav === view;
+        btn.classList.toggle('bg-neutral-950', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('text-neutral-600', !active);
+      });
+
+      document.getElementById('mobile-menu').classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function applyLanguage() {
+      const dict = I18N[state.lang] || I18N.th;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.getElementById('nav-brand-name').textContent = state.brand || 'MyVault';
+      document.getElementById('footer-brand-name').textContent = state.brand || 'MyVault';
+      document.getElementById('hero-title').textContent = state.heroTitle || DEFAULT_STATE.heroTitle;
+      document.getElementById('hero-subtitle').textContent = state.heroSubtitle || DEFAULT_STATE.heroSubtitle;
+      document.getElementById('lang-toggle').textContent = state.lang === 'th' ? 'TH / EN' : 'EN / TH';
+    }
+
+    function renderStats() {
+      const suffix = state.lang === 'th' ? ' รายการ' : ' items';
+      document.getElementById('stat-prompts').textContent = state.prompts.length + suffix;
+      document.getElementById('stat-skills').textContent = state.skills.length + suffix;
+      document.getElementById('stat-tools').textContent = state.tools.length + suffix;
+    }
+
+    function renderPrompts() {
+      const q = document.getElementById('prompt-search').value.trim().toLowerCase();
+      const toolFilter = document.getElementById('prompt-tool-filter').value;
+      const list = state.prompts.filter(p => {
+        const matchTool = toolFilter === 'all' || p.tool === toolFilter;
+        const matchQ = !q || p.title.toLowerCase().includes(q) || p.content.toLowerCase().includes(q) || (p.category || '').toLowerCase().includes(q);
+        return matchTool && matchQ;
+      });
+      const grid = document.getElementById('prompt-grid');
+      if (list.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white rounded-3xl border border-dashed border-neutral-300 py-14 px-4 text-center space-y-3">
+            <div class="w-11 h-11 rounded-2xl bg-neutral-100 text-neutral-400 flex items-center justify-center mx-auto">
+              <i data-lucide="file-plus" class="w-5 h-5"></i>
+            </div>
+            <p class="text-sm font-medium text-neutral-700">${state.prompts.length === 0 ? 'ยังไม่มี Prompt ในคลัง' : 'ไม่พบ Prompt ที่ตรงกับการค้นหา'}</p>
+            <p class="text-xs text-neutral-400">กดปุ่ม "+ เพิ่ม Prompt" เพื่อเริ่มสร้างคลังคำสั่งของคุณ</p>
+          </div>`;
+        if (window.lucide) lucide.createIcons();
+        return;
+      }
+
+      grid.innerHTML = list.map(p => `
+        <article class="bg-white rounded-3xl border border-neutral-200 p-5 flex flex-col justify-between gap-4 shadow-xs">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="px-2.5 py-0.5 rounded-full bg-neutral-100 text-neutral-700 text-[11px] font-semibold">${escapeHtml(p.tool)}</span>
+                ${p.category ? `<span class="px-2.5 py-0.5 rounded-full bg-neutral-50 border border-neutral-200 text-neutral-500 text-[11px]">${escapeHtml(p.category)}</span>` : ''}
+              </div>
+              <div class="flex items-center gap-1">
+                <button type="button" data-action="edit-prompt" data-id="${escapeHtml(p.id)}" class="p-1.5 rounded-lg text-neutral-400 hover:text-neutral-900 hover:bg-neutral-100" aria-label="แก้ไข"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+                <button type="button" data-action="delete-prompt" data-id="${escapeHtml(p.id)}" class="p-1.5 rounded-lg text-neutral-400 hover:text-rose-600 hover:bg-rose-50" aria-label="ลบ"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+              </div>
+            </div>
+            <h3 class="text-base font-bold text-neutral-950 break-words">${escapeHtml(p.title)}</h3>
+            <pre class="text-xs font-mono text-neutral-600 bg-neutral-50 border border-neutral-100 rounded-xl p-3 whitespace-pre-wrap break-words max-h-36 overflow-y-auto">${escapeHtml(p.content)}</pre>
+            ${p.note ? `<p class="text-xs text-neutral-400">${escapeHtml(p.note)}</p>` : ''}
+          </div>
+          <button type="button" data-action="copy-prompt" data-id="${escapeHtml(p.id)}" class="w-full py-2.5 rounded-full bg-neutral-950 hover:bg-neutral-800 text-white text-xs font-semibold transition flex items-center justify-center gap-1.5">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i> คัดลอก Prompt
+          </button>
+        </article>
+      `).join('');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderSkills() {
+      const q = document.getElementById('skill-search').value.trim().toLowerCase();
+      const list = state.skills.filter(s =>
+        !q || s.title.toLowerCase().includes(q) || (s.desc || '').toLowerCase().includes(q) || s.content.toLowerCase().includes(q)
+      );
+      const grid = document.getElementById('skill-grid');
+      if (list.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white rounded-3xl border border-dashed border-neutral-300 py-14 px-4 text-center space-y-3">
+            <div class="w-11 h-11 rounded-2xl bg-neutral-100 text-neutral-400 flex items-center justify-center mx-auto">
+              <i data-lucide="layers" class="w-5 h-5"></i>
+            </div>
+            <p class="text-sm font-medium text-neutral-700">${state.skills.length === 0 ? 'ยังไม่มี AI Skill ในคลัง' : 'ไม่พบ AI Skill ที่ตรงกับการค้นหา'}</p>
+            <p class="text-xs text-neutral-400">กดปุ่ม "+ เพิ่ม AI Skill" เพื่อบันทึกชุดคำสั่งที่ใช้ซ้ำได้</p>
+          </div>`;
+        if (window.lucide) lucide.createIcons();
+        return;
+      }
+
+      grid.innerHTML = list.map(s => `
+        <article class="bg-white rounded-3xl border border-neutral-200 p-5 flex flex-col justify-between gap-4 shadow-xs">
+          <div class="space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h3 class="text-base font-bold text-neutral-950">${escapeHtml(s.title)}</h3>
+                ${s.tool ? `<p class="text-xs text-neutral-400 mt-0.5">${escapeHtml(s.tool)}</p>` : ''}
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" data-action="edit-skill" data-id="${escapeHtml(s.id)}" class="p-1.5 rounded-lg text-neutral-400 hover:text-neutral-900 hover:bg-neutral-100" aria-label="แก้ไข"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+                <button type="button" data-action="delete-skill" data-id="${escapeHtml(s.id)}" class="p-1.5 rounded-lg text-neutral-400 hover:text-rose-600 hover:bg-rose-50" aria-label="ลบ"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+              </div>
+            </div>
+            ${s.desc ? `<p class="text-sm text-neutral-500">${escapeHtml(s.desc)}</p>` : ''}
+            <pre class="text-xs font-mono text-neutral-600 bg-neutral-50 border border-neutral-100 rounded-xl p-3 whitespace-pre-wrap break-words max-h-36 overflow-y-auto">${escapeHtml(s.content)}</pre>
+          </div>
+          <button type="button" data-action="copy-skill" data-id="${escapeHtml(s.id)}" class="w-full py-2.5 rounded-full bg-white hover:bg-neutral-100 text-neutral-950 border border-neutral-300 text-xs font-semibold transition flex items-center justify-center gap-1.5">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i> คัดลอกชุดคำสั่ง Skill
+          </button>
+        </article>
+      `).join('');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderTools() {
+      const grid = document.getElementById('tool-grid');
+      if (state.tools.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white rounded-3xl border border-dashed border-neutral-300 py-14 px-4 text-center space-y-3">
+            <div class="w-11 h-11 rounded-2xl bg-neutral-100 text-neutral-400 flex items-center justify-center mx-auto">
+              <i data-lucide="bookmark-plus" class="w-5 h-5"></i>
+            </div>
+            <p class="text-sm font-medium text-neutral-700">ยังไม่มีรายการเครื่องมือ</p>
+            <p class="text-xs text-neutral-400">เพิ่มลิงก์เว็บหรือเครื่องมือ AI ที่คุณใช้งานประจำไว้ตรงนี้ได้ครับ</p>
+          </div>`;
+        if (window.lucide) lucide.createIcons();
+        return;
+      }
+
+      grid.innerHTML = state.tools.map(t => `
+        <article class="bg-white rounded-3xl border border-neutral-200 p-5 flex flex-col justify-between gap-4 shadow-xs">
+          <div class="space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2 flex-wrap">
+                <h3 class="text-base font-bold text-neutral-950">${escapeHtml(t.name)}</h3>
+                ${t.badge ? `<span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-semibold">${escapeHtml(t.badge)}</span>` : ''}
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" data-action="edit-tool" data-id="${escapeHtml(t.id)}" class="p-1.5 rounded-lg text-neutral-400 hover:text-neutral-900 hover:bg-neutral-100" aria-label="แก้ไข"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+                <button type="button" data-action="delete-tool" data-id="${escapeHtml(t.id)}" class="p-1.5 rounded-lg text-neutral-400 hover:text-rose-600 hover:bg-rose-50" aria-label="ลบ"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+              </div>
+            </div>
+            ${t.desc ? `<p class="text-sm text-neutral-500 leading-relaxed">${escapeHtml(t.desc)}</p>` : ''}
+          </div>
+          <div class="flex items-center gap-2">
+            ${t.url ? `<a href="${escapeHtml(t.url)}" target="_blank" rel="noopener noreferrer" class="flex-1 py-2 rounded-full bg-neutral-950 hover:bg-neutral-800 text-white text-xs font-semibold text-center transition">เปิดลิงก์</a>
+            <button type="button" data-action="copy-tool-url" data-id="${escapeHtml(t.id)}" class="px-4 py-2 rounded-full border border-neutral-300 text-xs font-semibold text-neutral-700 hover:bg-neutral-100">คัดลอกลิงก์</button>` : ''}
+          </div>
+        </article>
+      `).join('');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderAll() {
+      applyLanguage();
+      renderStats();
+      renderPrompts();
+      renderSkills();
+      renderTools();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // ---- MODAL HELPERS ----
+    function openPromptModal(item = null) {
+      document.getElementById('prompt-id').value = item ? item.id : '';
+      document.getElementById('prompt-title').value = item ? item.title : '';
+      document.getElementById('prompt-tool').value = item ? item.tool : 'ChatGPT';
+      document.getElementById('prompt-category').value = item ? (item.category || '') : '';
+      document.getElementById('prompt-content').value = item ? item.content : '';
+      document.getElementById('prompt-note').value = item ? (item.note || '') : '';
+      document.getElementById('prompt-modal-title').textContent = item ? 'แก้ไข Prompt' : 'เพิ่ม Prompt';
+      openModal('prompt-modal');
+    }
+
+    function openSkillModal(item = null) {
+      document.getElementById('skill-id').value = item ? item.id : '';
+      document.getElementById('skill-title').value = item ? item.title : '';
+      document.getElementById('skill-tool').value = item ? (item.tool || '') : '';
+      document.getElementById('skill-desc').value = item ? (item.desc || '') : '';
+      document.getElementById('skill-content').value = item ? item.content : '';
+      document.getElementById('skill-modal-title').textContent = item ? 'แก้ไข AI Skill' : 'เพิ่ม AI Skill';
+      openModal('skill-modal');
+    }
+
+    function openToolModal(item = null) {
+      document.getElementById('tool-id').value = item ? item.id : '';
+      document.getElementById('tool-name').value = item ? item.name : '';
+      document.getElementById('tool-badge').value = item ? (item.badge || '') : '';
+      document.getElementById('tool-url').value = item ? (item.url || '') : '';
+      document.getElementById('tool-desc').value = item ? (item.desc || '') : '';
+      document.getElementById('tool-modal-title').textContent = item ? 'แก้ไขเครื่องมือ' : 'เพิ่มเครื่องมือ';
+      openModal('tool-modal');
+    }
+
+    // ---- EVENTS ----
+    document.querySelectorAll('[data-nav]').forEach(btn => {
+      btn.addEventListener('click', () => navigate(btn.dataset.nav));
+    });
+
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+
+    document.getElementById('lang-toggle').addEventListener('click', () => {
+      state.lang = state.lang === 'th' ? 'en' : 'th';
+      saveState();
+      renderAll();
+    });
+
+    document.querySelectorAll('[data-close]').forEach(btn => {
+      btn.addEventListener('click', () => closeModal(btn.dataset.close));
+    });
+
+    document.querySelectorAll('.faq-toggle').forEach(btn => {
+      btn.addEventListener('click', () => btn.closest('.faq-item').classList.toggle('open'));
+    });
+
+    // Open Add Modals
+    document.getElementById('open-prompt-modal-btn').addEventListener('click', () => openPromptModal(null));
+    document.getElementById('home-add-prompt-btn').addEventListener('click', () => openPromptModal(null));
+    document.getElementById('open-skill-modal-btn').addEventListener('click', () => openSkillModal(null));
+    document.getElementById('home-add-skill-btn').addEventListener('click', () => openSkillModal(null));
+    document.getElementById('open-tool-modal-btn').addEventListener('click', () => openToolModal(null));
+    document.getElementById('home-add-tool-btn').addEventListener('click', () => openToolModal(null));
+
+    document.getElementById('open-settings-btn').addEventListener('click', () => {
+      document.getElementById('setting-brand').value = state.brand;
+      document.getElementById('setting-hero-title').value = state.heroTitle;
+      document.getElementById('setting-hero-sub').value = state.heroSubtitle;
+      openModal('settings-modal');
+    });
+
+    // Forms
+    document.getElementById('prompt-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const id = document.getElementById('prompt-id').value;
+      const payload = {
+        id: id || 'p_' + Date.now(),
+        title: document.getElementById('prompt-title').value.trim(),
+        tool: document.getElementById('prompt-tool').value,
+        category: document.getElementById('prompt-category').value.trim(),
+        content: document.getElementById('prompt-content').value.trim(),
+        note: document.getElementById('prompt-note').value.trim()
+      };
+      if (id) {
+        const idx = state.prompts.findIndex(p => p.id === id);
+        if (idx !== -1) state.prompts[idx] = payload;
+      } else {
+        state.prompts.unshift(payload);
+      }
+      saveState();
+      closeModal('prompt-modal');
+      renderAll();
+      navigate('prompts');
+      showToast('บันทึก Prompt แล้ว');
+    });
+
+    document.getElementById('skill-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const id = document.getElementById('skill-id').value;
+      const payload = {
+        id: id || 's_' + Date.now(),
+        title: document.getElementById('skill-title').value.trim(),
+        tool: document.getElementById('skill-tool').value.trim(),
+        desc: document.getElementById('skill-desc').value.trim(),
+        content: document.getElementById('skill-content').value.trim()
+      };
+      if (id) {
+        const idx = state.skills.findIndex(s => s.id === id);
+        if (idx !== -1) state.skills[idx] = payload;
+      } else {
+        state.skills.unshift(payload);
+      }
+      saveState();
+      closeModal('skill-modal');
+      renderAll();
+      navigate('skills');
+      showToast('บันทึก AI Skill แล้ว');
+    });
+
+    document.getElementById('tool-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const id = document.getElementById('tool-id').value;
+      const payload = {
+        id: id || 't_' + Date.now(),
+        name: document.getElementById('tool-name').value.trim(),
+        badge: document.getElementById('tool-badge').value.trim(),
+        url: document.getElementById('tool-url').value.trim(),
+        desc: document.getElementById('tool-desc').value.trim()
+      };
+      if (id) {
+        const idx = state.tools.findIndex(t => t.id === id);
+        if (idx !== -1) state.tools[idx] = payload;
+      } else {
+        state.tools.unshift(payload);
+      }
+      saveState();
+      closeModal('tool-modal');
+      renderAll();
+      navigate('tools');
+      showToast('บันทึกเครื่องมือแล้ว');
+    });
+
+    document.getElementById('brand-form').addEventListener('submit', e => {
+      e.preventDefault();
+      state.brand = document.getElementById('setting-brand').value.trim() || 'MyVault';
+      state.heroTitle = document.getElementById('setting-hero-title').value.trim() || DEFAULT_STATE.heroTitle;
+      state.heroSubtitle = document.getElementById('setting-hero-sub').value.trim();
+      saveState();
+      closeModal('settings-modal');
+      renderAll();
+      showToast('อัปเดตการตั้งค่าแล้ว');
+    });
+
+    // Search & Filter
+    document.getElementById('prompt-search').addEventListener('input', renderPrompts);
+    document.getElementById('prompt-tool-filter').addEventListener('change', renderPrompts);
+    document.getElementById('skill-search').addEventListener('input', renderSkills);
+
+    // Delegated card actions
+    document.getElementById('prompt-grid').addEventListener('click', e => {
+      const btn = e.target.closest('button[data-action]');
+      if (!btn) return;
+      const item = state.prompts.find(p => p.id === btn.dataset.id);
+      if (!item) return;
+      if (btn.dataset.action === 'copy-prompt') copyText(item.content);
+      if (btn.dataset.action === 'edit-prompt') openPromptModal(item);
+      if (btn.dataset.action === 'delete-prompt') {
+        state.prompts = state.prompts.filter(p => p.id !== item.id);
+        saveState(); renderAll(); showToast('ลบ Prompt แล้ว');
+      }
+    });
+
+    document.getElementById('skill-grid').addEventListener('click', e => {
+      const btn = e.target.closest('button[data-action]');
+      if (!btn) return;
+      const item = state.skills.find(s => s.id === btn.dataset.id);
+      if (!item) return;
+      if (btn.dataset.action === 'copy-skill') copyText(item.content);
+      if (btn.dataset.action === 'edit-skill') openSkillModal(item);
+      if (btn.dataset.action === 'delete-skill') {
+        state.skills = state.skills.filter(s => s.id !== item.id);
+        saveState(); renderAll(); showToast('ลบ AI Skill แล้ว');
+      }
+    });
+
+    document.getElementById('tool-grid').addEventListener('click', e => {
+      const btn = e.target.closest('button[data-action]');
+      if (!btn) return;
+      const item = state.tools.find(t => t.id === btn.dataset.id);
+      if (!item) return;
+      if (btn.dataset.action === 'copy-tool-url' && item.url) copyText(item.url);
+      if (btn.dataset.action === 'edit-tool') openToolModal(item);
+      if (btn.dataset.action === 'delete-tool') {
+        state.tools = state.tools.filter(t => t.id !== item.id);
+        saveState(); renderAll(); showToast('ลบเครื่องมือแล้ว');
+      }
+    });
+
+    // Export / Import / Reset
+    document.getElementById('export-btn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'myvault-backup.json';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('ส่งออกไฟล์สำรองแล้ว');
+    });
+
+    document.getElementById('import-input').addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (parsed && Array.isArray(parsed.prompts) && Array.isArray(parsed.skills) && Array.isArray(parsed.tools)) {
+            state = { ...DEFAULT_STATE, ...parsed };
+            saveState();
+            renderAll();
+            closeModal('settings-modal');
+            showToast('นำเข้าข้อมูลสำเร็จ');
+          } else {
+            showToast('รูปแบบไฟล์ไม่ถูกต้อง');
+          }
+        } catch (err) {
+          showToast('อ่านไฟล์ไม่สำเร็จ');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+
+    document.getElementById('reset-btn').addEventListener('click', () => {
+      closeModal('settings-modal');
+      openModal('confirm-modal');
+    });
+
+    document.getElementById('confirm-reset-btn').addEventListener('click', () => {
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      saveState();
+      closeModal('confirm-modal');
+      renderAll();
+      navigate('home');
+      showToast('ล้างข้อมูลทั้งหมดแล้ว');
+    });
+
+    renderAll();
+    navigate('home');
+  </script>
+</body>
+</html>
