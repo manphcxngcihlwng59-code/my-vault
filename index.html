@@ -37,7 +37,6 @@
         radial-gradient(ellipse 80% 50% at 50% -10%, rgba(79, 70, 229, 0.22), transparent 60%),
         radial-gradient(ellipse 50% 40% at 85% 45%, rgba(124, 58, 237, 0.12), transparent 65%),
         radial-gradient(ellipse 50% 40% at 15% 75%, rgba(56, 189, 248, 0.08), transparent 65%);
-      background-attachment: fixed;
     }
     header { padding-top: env(safe-area-inset-top); }
     footer { padding-bottom: calc(2rem + env(safe-area-inset-bottom)); }
@@ -66,8 +65,8 @@
     .glass-card {
       background: linear-gradient(180deg, rgba(18, 20, 48, 0.78) 0%, rgba(9, 10, 25, 0.88) 100%);
       border: 1px solid var(--card-border);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 10px 40px rgba(0, 0, 0, 0.45);
       transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease;
     }
@@ -524,7 +523,7 @@
       height: 220px;
       border-radius: 9999px;
       background: radial-gradient(ellipse at center, rgba(129, 140, 248, 0.65) 0%, rgba(79, 70, 229, 0.35) 38%, transparent 72%);
-      filter: blur(28px);
+      filter: blur(18px);
       animation: exhaustPulse 3.2s ease-in-out infinite;
       pointer-events: none;
     }
@@ -677,7 +676,7 @@
       height: 420px;
       transform: translate(-50%, -50%);
       background: radial-gradient(ellipse at center, rgba(79, 70, 229, 0.28) 0%, rgba(124, 58, 237, 0.14) 38%, rgba(6, 182, 212, 0.08) 58%, transparent 74%);
-      filter: blur(36px);
+      filter: blur(22px);
     }
     .hero-orbital-ring {
       position: absolute;
@@ -811,8 +810,8 @@
       padding: 0.65rem 1rem;
       border-radius: 9999px;
       background: rgba(15, 16, 36, 0.86);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       border: 1px solid rgba(129, 140, 248, 0.45);
       color: #f8fafc;
       font-size: 0.82rem;
@@ -843,8 +842,8 @@
       z-index: 55;
       padding: 0.4rem 0.5rem calc(0.45rem + env(safe-area-inset-bottom));
       background: rgba(7, 8, 23, 0.92);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border-top: 1px solid rgba(255, 255, 255, 0.1);
     }
     .bottom-tab-link {
@@ -1009,91 +1008,28 @@
       transform: rotate(180deg);
     }
 
-    /* ---- Prismatic Tap Shimmer Sweep (Video Reference Style) ---- */
-    @keyframes prismWaveSweep {
-      0% {
-        transform: translate3d(0, 115%, 0);
-        opacity: 0;
-      }
-      18% {
-        opacity: 1;
-      }
-      72% {
-        opacity: 0.92;
-      }
-      100% {
-        transform: translate3d(0, -115%, 0);
-        opacity: 0;
-      }
+
+    /* Global 60fps Mobile Smoothness & Zero Tap Delay */
+    button, a, [role="button"], .vstack-card, .skill-row-card {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
     }
-    @keyframes prismRimGlow {
-      0% { opacity: 0; }
-      30% { opacity: 1; }
-      100% { opacity: 0; }
+    .vstack-card, .skill-row-card, .glass-card {
+      contain: layout style;
     }
-    @keyframes prismDustDrift {
-      0% { background-position: 0 36px, 18px 50px, 34px 28px; opacity: 0; }
-      25% { opacity: 1; }
-      100% { background-position: 0 -48px, 18px -32px, 34px -58px; opacity: 0; }
-    }
-    .prism-shimmer-layer {
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      overflow: hidden;
-      pointer-events: none;
-      z-index: 25;
-      animation: prismRimGlow 0.86s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-    .prism-shimmer-band {
-      position: absolute;
-      left: -12%;
-      right: -12%;
-      top: 0;
-      height: 72%;
-      background:
-        linear-gradient(
-          180deg,
-          rgba(255, 255, 255, 0) 0%,
-          rgba(56, 189, 248, 0.26) 22%,
-          rgba(168, 85, 247, 0.36) 44%,
-          rgba(236, 72, 153, 0.26) 58%,
-          rgba(250, 204, 21, 0.18) 72%,
-          rgba(255, 255, 255, 0.34) 86%,
-          rgba(255, 255, 255, 0) 100%
-        );
-      transform: translate3d(0, 115%, 0);
+    .hero-orbital-core, .hero-orbital-ring, .orb-float, .orb-float-slow, .flare-streak {
       will-change: transform, opacity;
-      animation: prismWaveSweep 0.82s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      transform: translateZ(0);
     }
-    .prism-shimmer-dust {
-      position: absolute;
-      inset: 0;
-      background-image:
-        radial-gradient(circle 1.3px at 14% 72%, rgba(255,255,255,0.95) 0, transparent 100%),
-        radial-gradient(circle 1.1px at 31% 58%, rgba(186,230,253,0.92) 0, transparent 100%),
-        radial-gradient(circle 1.4px at 48% 80%, rgba(233,213,255,0.95) 0, transparent 100%),
-        radial-gradient(circle 1.1px at 67% 64%, rgba(255,255,255,0.9) 0, transparent 100%),
-        radial-gradient(circle 1.3px at 82% 76%, rgba(165,243,252,0.95) 0, transparent 100%),
-        radial-gradient(circle 1px at 24% 42%, rgba(253,224,71,0.85) 0, transparent 100%),
-        radial-gradient(circle 1.2px at 56% 48%, rgba(255,255,255,0.92) 0, transparent 100%),
-        radial-gradient(circle 1.1px at 74% 38%, rgba(244,114,182,0.9) 0, transparent 100%),
-        radial-gradient(circle 1px at 90% 52%, rgba(255,255,255,0.88) 0, transparent 100%);
-      background-size: 160px 120px, 190px 140px, 150px 110px;
-      background-repeat: repeat;
-      animation: prismDustDrift 0.85s ease-out forwards;
+    html {
+      scroll-behavior: smooth;
     }
-    .prism-shimmer-band.is-diag {
-      background:
-        linear-gradient(
-          115deg,
-          rgba(255, 255, 255, 0) 0%,
-          rgba(56, 189, 248, 0.28) 28%,
-          rgba(129, 140, 248, 0.34) 48%,
-          rgba(255, 255, 255, 0.45) 62%,
-          rgba(236, 72, 153, 0.22) 78%,
-          rgba(255, 255, 255, 0) 100%
-        );
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
@@ -2813,6 +2749,10 @@
       }
 
       function frame() {
+        if (document.hidden || currentView !== 'home') {
+          rafId = requestAnimationFrame(frame);
+          return;
+        }
         ctx.clearRect(0, 0, w, h);
         // Twinkling stars
         for (const s of stars) {
@@ -3119,34 +3059,6 @@
 
     initVideoDownloaderHub();
     initQuickHomeBtn();
-    // Prismatic frosted shimmer sweep + stardust on card tap (Video Reference Style)
-    function triggerCardShimmer(card) {
-      if (!card) return;
-      const surface = card.querySelector('.vstack-card-inner, .skill-row-card-inner') || card;
-      const prev = surface.querySelector('.prism-shimmer-layer');
-      if (prev) prev.remove();
-
-      const layer = document.createElement('div');
-      layer.className = 'prism-shimmer-layer';
-      const band = document.createElement('div');
-      band.className = 'prism-shimmer-band' + (card.classList.contains('glass-card') ? ' is-diag' : '');
-      const dust = document.createElement('div');
-      dust.className = 'prism-shimmer-dust';
-      band.appendChild(dust);
-      layer.appendChild(band);
-      surface.appendChild(layer);
-
-      setTimeout(() => layer.remove(), 900);
-    }
-
-    document.addEventListener('click', (e) => {
-      const card = e.target.closest('.vstack-card, .skill-row-card, #view-tools .glass-card');
-      if (!card) return;
-      // Skip shimmer only when clicking tiny delete/edit icon buttons
-      if (e.target.closest('button[data-action="delete-prompt"], button[data-action="delete-skill"], button[data-action="delete-tool"]')) return;
-      triggerCardShimmer(card);
-    }, true);
-
     initVerticalCards();
     initHeroTypewriter();
     initCosmicEffects();
